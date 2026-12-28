@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>
+      Demo Insurance | Daily Insurance Report
+    </title>
+    <style>{{STYLES}}</style>
+  </head>
+  <body>
+    <aside>
+      <div id="reportMenu" class="report-menu">
+        <div class="menu-sheet">
+          <nav aria-label="Report pages">
+            <a href="#total" data-route="total">Total Dashboard</a>
+            <a href="#executive" data-route="executive">Executive summary</a>
+            <a href="#comparison" data-route="comparison">Daily comparison</a>
+            <a href="#summary" data-route="summary">Sharing summary</a>
+            <a href="#timeline" data-route="timeline">Timeline</a>
+            <a href="#analysis" data-route="analysis">Performance analysis</a>
+            <a href="#products" data-route="products">Products</a>
+            <a href="#branches" data-route="branches">Regions and branches</a>
+            <a href="#policies" data-route="policies">Policy details</a>
+          </nav>
+          <p>Insurance Analytics</p>
+        </div>
+      </div>
+      <a class="team-logo-link" href="#total" aria-label="Back to Total Dashboard"><img id="teamLogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAAwklEQVR4nO3QQQ2AQBRDwVWBkFWCfzPggNM2vyTTPAHNrGvf+miNPygPECBAgAAVBwgQIECAigMECBAgQMUBAgQI0CjQc2inDrX9AQQIUPQPIECAon8AAQIU/QMIEKDoH0CAAEX/AAIEKPoHECBA0T+AAAGK/gEECFD0D6C/AbUFCBAgQICKAwQIECBAxQECBAgQoOIAAQIECFBxgAABAgSoOECAAAEaBRp/UB4gQIAAASoOECBAgAAVBwgQIECAdm8viuYjqLSE4t4AAAAASUVORK5CYII=" alt="Demo Insurance" width="144" height="144"></a>
+      <div class="brand">
+        Demo Insurance
+        <small>
+          BANCASSURANCE
+        </small>
+      </div>
+      <span class="current-page" id="currentPage" aria-live="polite">Total Dashboard</span>
+      <div class="aside-bottom">
+        <div class="offline">
+          <i class="dot">
+          </i>
+          Offline report
+        </div>
+        <div>
+          Synthetic data
+          <br>
+          Source · Synthetic data
+        </div>
+      </div>
+    </aside>
+    <main id="overview">
+      <div class="topline">
+        <div>
+          Bancassurance
+          <span style="padding:0 7px">
+            /
+          </span>
+          <strong>
+            Daily Performance
+          </strong>
+        </div>
+        <div class="actions">
+          <button class="btn dark" id="printBtn">
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>
+            Executive summary
+          </h1>
+          <p class="subtitle">
+            Year-to-date sales, daily averages and breakdowns.
+          </p>
+        </div>
+        <div class="date-badge">
+          <span>
+            LATEST DATA
+          </span>
+          <strong id="latestDate">
+          </strong>
+          <span>
+            By transaction date
+          </span>
+        </div>
+      </div>
+  
+    <section id="totalDashboard" class="total-dashboard" aria-labelledby="totalTitle" hidden>
+      <header class="td-header">
+        <div><h1 id="totalTitle">Total Dashboard</h1><p id="totalScope">Bancassurance · Revenue and sales</p></div>
+        <div class="td-controls"><div><label for="totalCompany">Insurer</label><select id="totalCompany"><option value="">All insurers</option></select></div><div><label for="totalPeriod">Period</label><select id="totalPeriod"><option value="">Year to date</option></select></div></div>
+      </header>
+      <div id="totalEmpty" class="td-empty"><h2>Annual data unavailable</h2><p>Open the sample report to view annual figures.</p><p>Browse the other tabs for daily reports.</p><a class="btn" href="#executive">Back to executive summary</a></div>
+      <div id="totalContent" hidden>
+        <div id="totalKpis" class="td-kpis" aria-live="polite"></div>
+        <div class="td-main-grid">
+          <section class="td-panel td-trend-panel"><div class="td-panel-heading"><h2>Monthly commission</h2><span>Thousand TRY</span></div><div id="totalTrend" class="td-trend"></div><p id="totalTrendNote" class="td-note"></p></section>
+          <section class="td-panel"><div class="td-panel-heading"><h2>Sales pace</h2></div><div id="totalPace"></div></section>
+          <section class="td-panel"><div class="td-panel-heading"><h2>Insurer contribution</h2></div><div id="totalCompanies"></div></section>
+        </div>
+        <div class="td-detail-grid">
+          <section class="td-panel"><div class="td-panel-heading"><h2>Top revenue products</h2><span>Top 5</span></div><div id="totalProducts"></div></section>
+          <section class="td-panel"><div class="td-panel-heading"><h2>New business / renewals</h2></div><div id="totalBusiness"></div><p class="td-note">Commission share and net policy count</p></section>
+          <section class="td-panel"><div class="td-panel-heading"><h2>Sales channels</h2></div><div id="totalChannels"></div></section>
+          <section class="td-panel"><div class="td-panel-heading"><h2>Regional contribution</h2><span>Top 5</span></div><div id="totalRegions"></div></section>
+        </div>
+        <footer class="td-footer"><p id="totalBasis"></p><p>Net sales including cancellations · TRY · Filters apply to this tab</p></footer>
+      </div>
+    </section>
+
+    <section id="managementDashboard" class="management-dashboard" aria-label="Executive view">
+      <div class="management-scope"><p id="managementScope"></p><a class="btn" href="#analysis">Explore with filters</a></div>
+      <div id="managementKpis" class="management-kpis"></div>
+      <p id="managementAverageNote" class="management-note"></p>
+      <section class="panel management-panel" aria-labelledby="managementBusinessTitle">
+        <div class="panel-head"><div><h2 id="managementBusinessTitle">Sales breakdown</h2><p>New business and renewals · Reporting period</p></div></div>
+        <div id="managementBusiness"></div>
+      </section>
+      <section class="panel management-panel" aria-labelledby="managementTrendTitle">
+        <div class="panel-head"><div><h2 id="managementTrendTitle">Commission trend</h2><p>Closed months show daily averages · Current month shows daily totals · TRY</p></div></div>
+        <div id="managementTrend" class="management-chart" tabindex="0" aria-label="Commission trend"></div>
+        <p class="management-note">Monday includes the weekend. Monthly averages use available reporting days.</p>
+      </section>
+    </section>
+
+    <section id="managementDaily" class="management-dashboard" aria-label="Daily comparison">
+      <div class="management-scope"><p id="managementDailyScope"></p><a class="btn" href="#executive">Back to executive summary</a></div>
+      <div id="managementDailyKpis" class="management-kpis"></div>
+      <div class="management-bottom">
+        <section class="panel management-panel" aria-labelledby="managementBridgeTitle">
+          <div class="panel-head"><div><h2 id="managementBridgeTitle">What drove the change in commission?</h2><p>Change by product since the previous period · TRY</p></div></div>
+          <div id="managementBridge" class="management-chart" tabindex="0" aria-label="Commission changes"></div>
+          <p class="management-note">Five largest changes and net contribution from other products. Green indicates gains and red indicates losses.</p>
+        </section>
+        <section class="panel management-panel" aria-labelledby="managementInsightsTitle">
+          <div class="panel-head"><div><h2 id="managementInsightsTitle">Highlights</h2><p>Insights from the report</p></div></div>
+          <ul id="managementInsights" class="management-insights"></ul>
+          <a class="management-detail-link" href="#branches">View regions and branches</a>
+        </section>
+      </div>
+    </section>
+
+    
+    <section id="executiveOverview" class="executive-report" aria-label="Sharing summary">
+      <section class="panel" aria-labelledby="executiveTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="executiveTitle">Insurance sales</h2>
+            <p id="executiveScope"></p>
+            <p>Summary for sharing. Analysis filters apply to the analysis tab.</p>
+          </div>
+          <div class="field">
+            <label for="summaryMetric">Show in table</label>
+            <select id="summaryMetric">
+              <option value="premium">Premium amount</option>
+              <option value="commission">Bank commission</option>
+              <option value="count">Policy count</option>
+              <option value="all">All metrics</option>
+            </select>
+            <button class="btn" id="summaryPngBtn" type="button">Download PNG</button>
+            <button class="btn" id="summaryCopyBtn" type="button">Copy table and chart</button>
+            <span id="summaryPngStatus" role="status" style="font-size:12px"></span>
+          </div>
+        </div>
+        <div class="executive-table-wrap" tabindex="0" aria-label="Summary table">
+          <table id="executiveTable" class="executive-table">
+            <caption class="screen-reader">Previous day, reporting period, year to date and change by insurer and product</caption>
+            <thead id="executiveSummaryHead"></thead>
+            <tbody id="executiveSummaryBody"></tbody>
+            <tfoot id="executiveSummaryFoot"></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="staticChartPanel" aria-labelledby="staticChartTitle">
+        <div class="panel-head"><div><h2 id="staticChartTitle">Premium trend</h2><p>Monthly premium totals by insurance category</p></div><a class="btn" href="#timeline">Open interactive chart</a></div>
+        <div class="chart-legend" id="staticLegend"></div>
+        <div class="executive-chart" id="staticTimeChart"></div>
+      </section>
+      <section class="panel" id="executiveChartPanel" aria-labelledby="executiveChartTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="executiveChartTitle">Premium trend</h2>
+            <p>Select a month or reporting day to see its breakdown.</p>
+          </div>
+        </div>
+        <div class="chart-controls">
+          <div class="timeline-switch" role="group" aria-label="Reporting interval">
+            <button id="chartMonthly" aria-pressed="true">Monthly</button>
+            <button id="chartDaily" aria-pressed="false">Daily</button>
+          </div>
+          <span id="chartWindow" aria-live="polite"></span>
+          <div id="chartNavigation" hidden>
+            <button class="btn" id="chartLeft" aria-label="Earlier dates">←</button>
+            <button class="btn" id="chartRight" aria-label="Later dates">→</button>
+            <button class="btn" id="chartZoomIn" aria-label="Zoom in">+</button>
+            <button class="btn" id="chartZoomOut" aria-label="Zoom out">−</button>
+            <button class="btn" id="chartReset">All dates</button>
+          </div>
+        </div>
+        <div class="chart-legend" id="executiveLegend" aria-label="Premium categories"></div>
+        <div class="executive-chart" id="executiveTimeChart"></div>
+        <section id="chartPointDetail" class="chart-point-detail" aria-live="polite" hidden></section>
+      </section>
+    </section>
+
+    <section class="analysis-heading" id="analysis">
+      <h2>Detailed performance analysis</h2>
+      <p>Filter by insurer, product, region, channel and branch.</p>
+    </section>
+
+    <section class="filters" aria-label="Report filters">
+        <div class="field">
+          <label for="mode">
+            View
+          </label>
+          <select id="mode">
+            <option value="period">
+              Reporting period total
+            </option>
+            <option value="daily">
+              Selected days
+            </option>
+            <option value="cumulative">
+              Year to date
+            </option>
+          </select>
+        </div>
+        <div class="field filter-field">
+          <span id="dateLabel">Report days</span>
+          <details class="filter-picker" id="datePicker">
+            <summary aria-labelledby="dateLabel dateSummary"><span id="dateSummary"></span></summary>
+            <div class="filter-popover">
+              <input type="search" class="filter-search" id="dateSearch" placeholder="Search days or months…" aria-label="Report day ara">
+              <button class="filter-clear" id="dateAll" type="button">Select all days</button>
+              <button class="filter-clear" id="dateLatest" type="button">Latest report day</button>
+              <div class="filter-options" id="dateOptions"></div>
+            </div>
+          </details>
+        </div>
+        <div class="field filter-field">
+          <span id="companyLabel">Insurer</span>
+          <details class="filter-picker" id="companyPicker">
+            <summary aria-labelledby="companyLabel companySummary"><span id="companySummary">All</span></summary>
+            <div class="filter-popover">
+              <input type="search" class="filter-search" id="companySearch" placeholder="Search insurers…" aria-label="Search insurers">
+              <button class="filter-clear" data-clear="company">Clear selection</button>
+              <div class="filter-options" id="companyOptions"></div>
+            </div>
+          </details>
+        </div>
+        <div class="field filter-field">
+          <span id="productLabel">Insurance product</span>
+          <details class="filter-picker" id="productPicker">
+            <summary aria-labelledby="productLabel productSummary"><span id="productSummary">All</span></summary>
+            <div class="filter-popover">
+              <input type="search" class="filter-search" id="productSearch" placeholder="Search products…" aria-label="Search products">
+              <button class="filter-clear" data-clear="product">Clear selection</button>
+              <div class="filter-options" id="productOptions"></div>
+            </div>
+          </details>
+        </div>
+        <div class="field filter-field">
+          <span id="regionLabel">Region</span>
+          <details class="filter-picker" id="regionPicker">
+            <summary aria-labelledby="regionLabel regionSummary"><span id="regionSummary">All</span></summary>
+            <div class="filter-popover">
+              <input type="search" class="filter-search" id="regionSearch" placeholder="Search regions…" aria-label="Search regions">
+              <button class="filter-clear" data-clear="region">Clear selection</button>
+              <div class="filter-options" id="regionOptions"></div>
+            </div>
+          </details>
+        </div>
+        <div class="field filter-field">
+          <span id="channelLabel">Sales channel</span>
+          <details class="filter-picker" id="channelPicker">
+            <summary aria-labelledby="channelLabel channelSummary"><span id="channelSummary">All</span></summary>
+            <div class="filter-popover">
+              <input type="search" class="filter-search" id="channelSearch" placeholder="Search channels…" aria-label="Search channels">
+              <button class="filter-clear" data-clear="channel">Clear selection</button>
+              <div class="filter-options" id="channelOptions"></div>
+            </div>
+          </details>
+        </div>
+        <div class="field filter-field">
+          <span id="branchLabel">Branch</span>
+          <details class="filter-picker" id="branchPicker">
+            <summary aria-labelledby="branchLabel branchSummary"><span id="branchSummary">All</span></summary>
+            <div class="filter-popover">
+              <input type="search" class="filter-search" id="branchSearch" placeholder="Search branches…" aria-label="Search branches">
+              <button class="filter-clear" data-clear="branch">Clear selection</button>
+              <div class="filter-options" id="branchOptions"></div>
+            </div>
+          </details>
+        </div>
+        <button class="reset" id="reset">
+          Reset filters
+        </button>
+      </section>
+      <div class="active-filters" id="activeFilters" aria-label="Later dates"></div>
+      <div class="context">
+        <span id="context">
+        </span>
+        <span id="coverage">
+        </span>
+      </div>
+      <section class="kpis" aria-label="Report filters" aria-live="polite">
+        <article class="kpi primary">
+          <div class="kpi-top">
+            Total premium
+          </div>
+          <div class="value" id="premiumValue">
+          </div>
+          <div class="delta" id="premiumDelta">
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            Bank commission
+          </div>
+          <div class="value" id="commissionValue">
+          </div>
+          <div class="delta" id="commissionDelta">
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            Policy count
+          </div>
+          <div class="value" id="countValue">
+          </div>
+          <div class="delta" id="countDelta">
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top">
+            Commission / premium
+          </div>
+          <div class="value" id="rateValue">
+          </div>
+          <div class="delta" id="rateDelta">
+          </div>
+        </article>
+      </section>
+      <section class="insight">
+        <div>
+          <strong>
+            Selection summary
+          </strong>
+          <p id="insight">
+          </p>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="panel" id="trendPanel">
+          <div class="panel-head">
+            <div>
+              <h2>
+                Daily sales trend
+              </h2>
+              <p id="trendSub">
+                Performance by reporting day
+              </p>
+            </div>
+            <select class="metric-select" id="metric" aria-label="Active filters">
+              <option value="premium">
+                Premium amount
+              </option>
+              <option value="commission">
+                Commission
+              </option>
+              <option value="count">
+                Policy count
+              </option>
+            </select>
+          </div>
+          <div class="chart-wrap" id="trend">
+          </div>
+          <div class="chart-note" id="trendNote">
+            Select a point to view that day.
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>
+                Insurer contribution
+              </h2>
+              <p id="companySub">
+                Breakdown by selected metric
+              </p>
+            </div>
+            <span class="pill" id="companyCount">
+            </span>
+          </div>
+          <div class="company-list" id="companies">
+          </div>
+          <div class="company-foot">
+            Select multiple insurers. Click again to deselect.
+          </div>
+        </section>
+      </div>
+      <div class="grid" id="productPanel">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>
+                Top products
+              </h2>
+              <p>
+                Top six products before product filtering
+              </p>
+            </div>
+            <button class="btn dark" data-open-view="product">View all products</button>
+          </div>
+          <div class="ranking" id="products">
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>
+                Branch contribution
+              </h2>
+              <p>
+                Top six branches before branch filtering
+              </p>
+            </div>
+            <span class="pill" id="branchCount">
+            </span>
+          </div>
+          <div class="branch-search"><label for="branchQuickSearch">Find a branch</label><input class="search" id="branchQuickSearch" type="search" placeholder="Branch name or code…"><button class="btn dark" data-open-view="branch" id="allBranches">View all branches</button></div>
+          <div class="ranking" id="branches">
+          </div>
+        </section>
+      </div>
+      <div id="detailNavigation" class="detail-navigation" hidden><button class="btn" id="backToReport">Back to report</button><h2 id="detailTitle" tabindex="-1">Sales details</h2><p>Use the shared filters above to change the selection.</p></div>
+      <section class="panel table-panel" id="detailPanel">
+        <div class="panel-head">
+          <div>
+            <h2>
+              Sales details
+            </h2>
+            <p id="tableSub">
+              Metrics reflect the selected filters.
+            </p>
+          </div>
+          <div class="table-tools">
+            <div class="segmented" aria-label="Key metrics">
+              <button data-dimension="region" id="regionTab">Region</button>
+              <button data-dimension="channel" id="channelTab">Sales channel</button>
+              <button data-dimension="product" class="active">
+                Product
+              </button>
+              <button data-dimension="company">
+                Insurer
+              </button>
+              <button data-dimension="branch" id="branchTab">
+                Branch
+              </button>
+            </div>
+            <input class="search" id="search" type="search" placeholder="Search table…" aria-label="Search table">
+            <button class="btn" id="csvBtn">
+              Download CSV
+            </button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <button data-sort="name" id="nameHeader">
+                    Product
+                  </button>
+                </th>
+                <th>
+                  <button data-sort="premium">
+                    Premium (TRY)
+                  </button>
+                </th>
+                <th>
+                  <button data-sort="commission">
+                    Commission (TRY)
+                  </button>
+                </th>
+                <th>
+                  <button data-sort="count">
+                    Policy
+                  </button>
+                </th>
+                <th>
+                  <button data-sort="rate">
+                    Commission / premium
+                  </button>
+                </th>
+                <th>
+                  <button data-sort="share">
+                    Premium share
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+            <tfoot id="tableFoot">
+            </tfoot>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="tableCount">
+          </span>
+          <div class="pager">
+            <button class="btn" id="prev" aria-label="Previous sayfa">
+              Previous
+            </button>
+            <span id="pageInfo">
+            </span>
+            <button class="btn" id="next" aria-label="Next sayfa">
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="policyPanel" aria-labelledby="policyTitle">
+        <div class="panel-head"><div><h2 id="policyTitle" tabindex="-1">Policy details</h2><p id="policyScope"></p></div>
+          <div class="policy-tools">
+            <input class="search" type="search" id="policySearch" placeholder="Search policies, products or branches…" aria-label="Chart and sort metric">
+            <button class="btn dark" type="button" id="policyCsvBtn" aria-describedby="policyExportHint">Download CSV</button>
+            <small id="policyExportHint">All filtered rows · Excel compatible</small>
+          </div>
+        </div>
+        <div class="table-tools" style="margin:12px 0">
+          <label for="policyBusinessType">Business type</label>
+          <select id="policyBusinessType"><option value="all">All</option><option value="new">New business</option><option value="renewal">Renewal</option><option value="unknown">Unknown</option></select>
+          <span>Zero indicates new business. Positive numbers indicate renewals.</span>
+        </div>
+        <div class="table-scroll" style="margin-bottom:16px"><table aria-label="Group by"><thead><tr><th>Business type</th><th>Policy count (net)</th><th>Premium (TRY)</th><th>Commission (TRY)</th></tr></thead><tbody id="policyBusinessSummary"></tbody></table></div>
+        <div class="table-scroll"><table><thead><tr><th>Transaction date</th><th>Insurer</th><th>Policy number</th><th>Product</th><th>Branch</th><th>Business type</th><th>Renewal sequence</th><th>Status code</th><th>Count</th><th>Premium (TRY)</th><th>Gross premium (TRY)</th><th>Commission (TRY)</th></tr></thead><tbody id="policyBody"></tbody></table></div>
+        <div class="pagination"><span id="policyCount" aria-live="polite"></span><div class="pager"><button class="btn" id="policyPrev">Previous</button><span id="policyPage"></span><button class="btn" id="policyNext">Next</button></div></div>
+      </section>
+      
+      <footer class="footer">
+        <span>
+          <strong>
+            Demo Insurance · Bancassurance
+          </strong>
+          &nbsp;
+          |
+          &nbsp;
+          Daily performance
+        </span>
+        <span id="footerInfo">
+        </span>
+      </footer>
+    </main>
+    <section id="printSheet" aria-label="Sharing summary PDF"></section>
+    <script id="report-data" type="application/json">{{DATA}}</script>
+    <script>{{SCRIPT}}</script>
+  </body>
+</html>
