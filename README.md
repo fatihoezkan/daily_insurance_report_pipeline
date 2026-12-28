@@ -122,12 +122,3 @@ For this sample, the expected totals are **913,706.70 TRY** in premium and **91,
 | [index.html](./index.html) | Generated, self-contained dashboard |
 
 Edit the source files and run the builder again before committing. Keep the generated page in the repository so visitors can open it directly.
-
-## Publish on GitHub Pages
-
-1. Create a repository and upload the contents of this folder, including `src/`.
-2. In **Settings → Pages**, choose **Deploy from a branch**.
-3. Select **main** and **/ (root)**, then save.
-4. Open the address shown in Pages once deployment finishes.
-
-The published page includes its data in the HTML. Anyone who can open the page can read that data, so keep the public build synthetic.
